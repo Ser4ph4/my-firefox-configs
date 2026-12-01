@@ -1,4 +1,4 @@
-/* Sidebery Dark — Ser4ph4 — 30/11/2026 */
+/* Sidebery Dark — Ser4ph4 — revisado 30/11/2026 (v5.7.0) */
 
 :root {
   --fundo-sidebery: #0a0a0e;
@@ -7,14 +7,18 @@
   --uc-danger: orangered;
   --uc-danger-hover: tomato;
   --uc-accent: #37c9c9;
+  --uc-active-title: #8ae8fc;
 }
 
-/* Tema */
+/* ============================================================
+   Variáveis do tema
+   ============================================================ */
 #root.root {
-  --toolbar-el-overlay-active-bg: rgba(255, 255, 255, 0);
+  --toolbar-el-overlay-active-bg: transparent;
   --toolbar-bg: var(--fundo-sidebery) !important;
   --frame-bg: var(--fundo-sidebery) !important;
 
+  /* Bookmarks */
   --bookmarks-margin: 2px;
   --bookmarks-bookmark-height: 30px;
   --bookmarks-folder-height: 30px;
@@ -24,6 +28,7 @@
   --bookmarks-folder-font: 0.9399rem sans-serif;
   --bookmarks-border-radius: 5px;
 
+  /* Tabs */
   --tabs-indent: 10px;
   --tabs-pinned-height: 30px;
   --tabs-pinned-width: 33px;
@@ -32,7 +37,7 @@
   --tabs-border-radius: 3px;
   --tabs-activated-bg: var(--uc-surface-alt);
   --tabs-activated-shadow:
-    0 1px 2px -1px rgba(0, 0, 0, 0.282),
+    0 1px 2px -1px rgba(0, 0, 0, 0.28),
     inset 0 0 0 1px rgb(62, 62, 63),
     inset 2px 0 0 0 rgb(62, 62, 63);
   --tabs-activated-color-layer-opacity: 0.2;
@@ -41,31 +46,33 @@
   --tabs-audio-btn-width: 0px;
   --tabs-count-font: 0.5625rem sans-serif;
 
+  /* Navigation */
   --nav-btn-width: 32px;
   --nav-btn-height: 33px;
   --nav-btn-margin: 2px;
   --nav-btn-len-margin: 0px;
   --nav-btn-border-radius: 10px 0 10px 0;
   --nav-btn-active-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.071),
-    0 1px 3px 0 rgba(0, 0, 0, 0.212);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 1px 3px 0 rgba(0, 0, 0, 0.21);
   --nav-btn-accent: var(--uc-status-color);
   --nav-delimiter-size: 19px;
   --nav-hidden-btn-border-radius: 4px;
   --nav-hidden-panels-popup-margin: 3px;
 
+  /* Context menu */
   --ctx-menu-padding: 7px;
   --ctx-menu-font: 0.975rem sans-serif;
   --ctx-menu-border-radius: 10px;
   --ctx-menu-opt-border-radius: 3px;
   --ctx-menu-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.086),
-    0 1px 16px 0 rgba(0, 0, 0, 0.282);
+    0 1px 16px 0 rgba(0, 0, 0, 0.28);
 
+  /* History / misc */
   --history-item-margin: 3px;
   --history-item-border-radius: 5px;
   --history-item-padding-right: 1px;
-
   --ntb-border-radius: 59px;
   --ntb-btn-height: 32px;
   --scroll-progress-height: 17px;
@@ -79,7 +86,9 @@
   --accent: var(--uc-accent);
 }
 
-/* Base e navegação */
+/* ============================================================
+   Base
+   ============================================================ */
 #root,
 body,
 .Sidebar,
@@ -100,18 +109,21 @@ body,
 }
 
 .BottomBar {
-  display: none;
+  display: none !important;
 }
 
-/* Abas */
+/* ============================================================
+   Abas
+   ============================================================ */
 .Tab {
-  min-height: 30px;
+  min-height: 30px; /* obrigatório no 5.7.0 */
 }
 
 .PinnedTabsBar .Tab {
   min-height: 0 !important;
 }
 
+/* Layout da linha principal (não-pinned) */
 .Tab:not(.PinnedTab):not([data-pin="true"]) .main-row {
   display: flex !important;
   flex-direction: row !important;
@@ -122,6 +134,7 @@ body,
 
 .Tab:not(.PinnedTab):not([data-pin="true"]) .fav {
   margin-right: 6px;
+  flex-shrink: 0;
 }
 
 .Tab:not(.PinnedTab):not([data-pin="true"]) .t-box {
@@ -135,20 +148,25 @@ body,
   overflow: hidden;
 }
 
+/* Título normal — fade suave */
 .Tab .title {
   font-family: "Fira Code", "Liberation Mono", monospace;
-  background: linear-gradient(90deg, var(--tabs-normal-fg) 60%, transparent 95%);
+  background: linear-gradient(90deg, var(--tabs-normal-fg, #ccc) 55%, transparent 95%);
   background-clip: text;
+  -webkit-background-clip: text;
   color: transparent;
-  transition: color 0.25s ease, text-shadow 0.25s ease;
+  transition: color 0.22s ease, text-shadow 0.22s ease, background 0.22s ease;
 }
 
+/* Título da aba ativa */
 .Tab[data-active="true"] .title {
   font-family: "SF Pro", "Inter", "Ubuntu", system-ui, sans-serif !important;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 400;
-  text-align: left;
-  color: #8ae8fc;
+  color: var(--uc-active-title) !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
@@ -161,54 +179,55 @@ body,
   justify-content: flex-start !important;
 }
 
+/* Aba descartada */
 .Tab[data-discarded="true"] .body {
-  opacity: 0.67;
+  opacity: 0.62;
 }
 
-/* Botão de fechar */
-.Tab .close:hover {
-  background-color: rgba(255, 69, 0, 0.1);
-  transform: scale(0.9);
-}
-
-/* Centralizado no eixo vertical da linha */
+/* ============================================================
+   Botão de fechar
+   ============================================================ */
 .Tab .close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  box-sizing: border-box;
-  width: 24px;
-  height: 24px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  box-sizing: border-box !important;
+  width: 24px !important;
+  height: 24px !important;
   top: 0 !important;
   bottom: 0 !important;
   margin-top: auto !important;
   margin-bottom: auto !important;
   padding: 0 !important;
+  border-radius: 4px;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.Tab .close:hover {
+  background-color: rgba(255, 69, 0, 0.14);
+  transform: scale(0.92);
 }
 
 .Tab .close:hover > svg {
   fill: var(--uc-danger-hover);
-  filter: drop-shadow(0 0 10px var(--uc-danger));
+  filter: drop-shadow(0 0 8px var(--uc-danger));
 }
 
+/* Animação de áudio */
 .Tab.-loud {
   animation: audio-animation 1s infinite;
 }
 
 @keyframes audio-animation {
-  0% {
-    transform: scale(0.8);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(0.9);
-  }
+  0%   { transform: scale(0.85); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(0.9); }
 }
 
-/* Aba ativa */
+/* ============================================================
+   Aba ativa (normal)
+   ============================================================ */
 .Tab[data-active="true"],
 .Tab[data-active="true"] > .body,
 .Tab[data-active="true"] .main-row {
@@ -217,11 +236,7 @@ body,
   border: none !important;
 }
 
-.Tab:not(.PinnedTab):not([data-pin="true"])[data-active="true"] .main-row {
-  border-radius: 6px !important;
-  background: linear-gradient(90deg, rgba(3, 172, 172, 0.14), rgba(3, 172, 172, 0) 85%) !important;
-}
-
+/* Favicon da aba ativa */
 .Tab:not(.PinnedTab):not([data-pin="true"])[data-active="true"] .fav {
   position: relative !important;
   display: flex !important;
@@ -236,7 +251,7 @@ body,
   background-color: rgba(3, 172, 172, 0.28) !important;
   border-radius: 6px !important;
   box-shadow: 0 0 8px rgba(3, 172, 172, 0.25);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .Tab[data-active="true"] .fav > .fav-icon,
@@ -252,35 +267,33 @@ body,
   background-color: transparent !important;
 }
 
-/* Abas fixadas */
+/* ============================================================
+   Abas fixadas (Pinned)
+   ============================================================ */
 .PinnedTabsBar {
   position: relative;
   overflow: hidden !important;
   max-height: 26px !important;
-  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.23);
-  transition: max-height 0.1s ease;
+  transition: max-height 0.18s ease;
 }
 
 .PinnedTabsBar .Tab:not([data-active="true"]):hover {
-  background-color: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.09) !important;
   border-radius: 5px;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.18s ease;
 }
 
 .PinnedTabsBar .Tab:not([data-active="true"]):hover .fav {
-  transform: scale(1.05);
+  transform: scale(1.06);
   transition: transform 0.15s ease;
 }
 
-/* Aba fixada ativa: fundo translúcido, sem borda */
+/* Aba fixada ativa */
 .PinnedTabsBar .Tab[data-active="true"] {
-  background-color: rgba(255, 255, 255, 0.1) !important;
   box-sizing: border-box;
   border: none !important;
-  border-radius: 6px;
   box-shadow: none !important;
   outline: none !important;
-  transition: background-color 0.25s ease;
 }
 
 .PinnedTabsBar .Tab[data-active="true"] .body,
@@ -311,22 +324,20 @@ body,
   box-shadow: none !important;
 }
 
-/* Indicador da fixada ativa (ponto ciano) */
+/* Indicador da fixada ativa */
 .PinnedTabsBar .Tab[data-active="true"]::before {
   content: "●";
   position: absolute;
   top: -3px;
   left: 2px;
   z-index: 1000;
-  color: #8ae8fc !important;
+  color: var(--uc-active-title) !important;
   font-size: 10px;
-  opacity: 1;
   pointer-events: none;
-  text-shadow: 0 0 5px var(--uc-accent);
-  transition: text-shadow 0.2s ease;
+  text-shadow: 0 0 6px var(--uc-accent);
 }
 
-/* Barra de fixadas recolhida (expande no hover) */
+/* Ícone de “fixo” quando a barra está recolhida */
 .PinnedTabsBar::before {
   content: "";
   position: absolute;
@@ -343,15 +354,16 @@ body,
   border-radius: 9px;
   opacity: 0.98;
   pointer-events: none;
+  transition: opacity 0.18s ease;
 }
 
 .PinnedTabsBar > * {
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.18s ease;
 }
 
 .PinnedTabsBar:hover {
-  max-height: 300px !important;
+  max-height: 320px !important;
 }
 
 .PinnedTabsBar:hover > * {
@@ -362,13 +374,16 @@ body,
   opacity: 0;
 }
 
-/* Carregamento */
+/* ============================================================
+   Loading
+   ============================================================ */
 .Tab[data-loading="true"] .fav > .fav-icon {
   opacity: 0 !important;
 }
 
 #root .Tab[data-loading="true"] .fav {
   opacity: 1 !important;
+  position: relative;
 }
 
 .Tab[data-loading="true"] .fav::before {
@@ -383,19 +398,24 @@ body,
   width: 100% !important;
   height: 100% !important;
   transform: translate(-50%, -50%) !important;
+  pointer-events: none;
 }
 
 .Tab .progress-spinner {
   display: none !important;
 }
 
-/* Favoritos */
+/* ============================================================
+   Favoritos
+   ============================================================ */
 .BookmarkNode[data-type="folder"] > .body > .fav > svg {
-  fill: rgba(174, 23, 53, 0.9);
+  fill: rgba(174, 23, se 53, 0.9);
   opacity: 1;
 }
 
-/* Sidebar recolhida */
+/* ============================================================
+   Sidebar recolhida
+   ============================================================ */
 #root.-collapsed .Tab,
 #root.-collapsed .NewTabBtn {
   display: flex !important;
@@ -421,7 +441,9 @@ body,
   background: transparent !important;
 }
 
-/* Indicadores de atualização */
+/* ============================================================
+   Badge de atualização
+   ============================================================ */
 .Tab .update-badge,
 .Tab[data-updated="true"] .update-badge {
   width: 7px !important;
