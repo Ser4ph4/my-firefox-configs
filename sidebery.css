@@ -1,4 +1,4 @@
-#root.root {--tabs-title-line-height: 22px;}
+#root.root {--tabs-indent: 12px;}
 /* Sidebery Dark — Ser4ph4 — 30/11/2026 */
 
 :root {
@@ -28,7 +28,7 @@
   --tabs-indent: 10px;
   --tabs-pinned-height: 30px;
   --tabs-pinned-width: 33px;
-  --tabs-margin: 0px;
+  --tabs-margin: 3px;
   --tabs-font: 0.9955rem sans-serif;
   --tabs-border-radius: 3px;
   --tabs-activated-bg: var(--uc-surface-alt);
@@ -98,7 +98,6 @@ body,
   padding: 1px !important;
   box-sizing: border-box;
   overflow: hidden;
-  font-family: "Fira Code", "Liberation Mono", monospace !important;
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -354,11 +353,11 @@ body,
 .PinnedTabsBar::before {
   content: "";
   position: absolute;
-  top: 1px;
+  top: 0px;
   right: 1px;
-  left: 6px;
+  left: 1px;
   width: 25px;
-  height: 24px;
+  height: 25px;
   background-color: rgba(3, 172, 172, 0.35) !important;
   background-image: url("https://cdn.jsdelivr.net/gh/ser4ph4/ser4ph4.github.io/images/1788555624_0_fixo.svg");
   background-position: center;
@@ -473,3 +472,7 @@ body,
   box-shadow: 0 0 6px #ff4757 !important;
   border: 1px solid rgba(0, 0, 0, 0.3) !important;
 }
+
+.Tab:not(.PinnedTab):not([data-pin="true"]) .fav { 
+margin-left:2px}
+
