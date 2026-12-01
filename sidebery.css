@@ -1,21 +1,15 @@
-/* ===================================================================
- * TEMA Dark SIDEBERY - By Ser4ph4  (update: 04/09/26) 
- * =================================================================== */
+/* Sidebery Dark — Ser4ph4 — 30/11/2026 */
 
 :root {
   --fundo-sidebery: #0a0a0e;
   --uc-surface-alt: #2a2a41;
-  --uc-glow-primary: rgba(3, 172, 172, 0.685);
-  --uc-glow-secondary: cadetblue;
   --uc-status-color: rgb(96, 199, 130);
   --uc-danger: orangered;
   --uc-danger-hover: tomato;
+  --uc-accent: #37c9c9;
 }
 
-/* ===================================================================
- * VARIÁVEIS DE TEMA DO SIDEBERY
- * =================================================================== */
-
+/* Tema */
 #root.root {
   --toolbar-el-overlay-active-bg: rgba(255, 255, 255, 0);
   --toolbar-bg: var(--fundo-sidebery) !important;
@@ -30,9 +24,7 @@
   --bookmarks-folder-font: 0.9399rem sans-serif;
   --bookmarks-border-radius: 5px;
 
-  --tabs-height: 30px;
   --tabs-indent: 10px;
-  --tabs-inner-gap: 6px;
   --tabs-pinned-height: 30px;
   --tabs-pinned-width: 33px;
   --tabs-margin: 3px;
@@ -48,7 +40,6 @@
   --tabs-progress-bg: var(--uc-status-color);
   --tabs-audio-btn-width: 0px;
   --tabs-count-font: 0.5625rem sans-serif;
-  --tabs-close-btn-margin: 3px;
 
   --nav-btn-width: 32px;
   --nav-btn-height: 33px;
@@ -65,8 +56,8 @@
 
   --ctx-menu-padding: 7px;
   --ctx-menu-font: 0.975rem sans-serif;
-  --ctx-menu-border-radius: calc(9px + 1px);
-  --ctx-menu-opt-border-radius: calc(5px - 3px + 1px);
+  --ctx-menu-border-radius: 10px;
+  --ctx-menu-opt-border-radius: 3px;
   --ctx-menu-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.086),
     0 1px 16px 0 rgba(0, 0, 0, 0.282);
@@ -77,24 +68,18 @@
 
   --ntb-border-radius: 59px;
   --ntb-btn-height: 32px;
-
   --scroll-progress-height: 17px;
-  --scroll-progress-bg: #03acac;
+  --scroll-progress-bg: var(--uc-accent);
   --popup-scrollbar-color: rgba(255, 255, 255, 0.275);
-
   --notification-border-radius: 4px;
   --notification-margin: 4px;
-
   --general-margin: 1px;
   --general-border-radius: 5px;
   --d-slow: 0.3s;
-  --accent: #37c9c9;
+  --accent: var(--uc-accent);
 }
 
-/* ===================================================================
- * BASE DE FUNDO DO TEMA
- * =================================================================== */
-
+/* Base e navegação */
 #root,
 body,
 .Sidebar,
@@ -105,10 +90,6 @@ body,
 .HistoryPanel {
   background-color: var(--fundo-sidebery) !important;
 }
-
-/* ===================================================================
- * ESTILOS GERAIS DOS COMPONENTES DO SIDEBERY
- * =================================================================== */
 
 .NavigationBar {
   padding: 1.5px !important;
@@ -122,45 +103,93 @@ body,
   display: none;
 }
 
+/* Abas */
+.Tab {
+  min-height: 30px;
+}
+
+.PinnedTabsBar .Tab {
+  min-height: 0 !important;
+}
+
+.Tab:not(.PinnedTab):not([data-pin="true"]) .main-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+}
+
+.Tab:not(.PinnedTab):not([data-pin="true"]) .fav {
+  margin-right: 6px;
+}
+
+.Tab:not(.PinnedTab):not([data-pin="true"]) .t-box {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.Tab:not(.PinnedTab):not([data-pin="true"]) .title {
+  white-space: nowrap !important;
+  overflow: hidden;
+}
+
 .Tab .title {
   font-family: "Fira Code", "Liberation Mono", monospace;
   background: linear-gradient(90deg, var(--tabs-normal-fg) 60%, transparent 95%);
   background-clip: text;
   color: transparent;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
 .Tab[data-active="true"] .title {
-  font-weight: 400;
-  text-shadow: 1px 2px 0px #0b0a0a;
-  font-size: 16px;
-  text-align: left;
   font-family: "SF Pro", "Inter", "Ubuntu", system-ui, sans-serif !important;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
   color: #8ae8fc;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.Tab[data-active="true"] .t-box,
+.Tab[data-active="true"] .title {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  text-indent: 0 !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
 }
 
 .Tab[data-discarded="true"] .body {
   opacity: 0.67;
 }
 
+/* Botão de fechar */
 .Tab .close:hover {
   background-color: rgba(255, 69, 0, 0.1);
   transform: scale(0.9);
 }
 
-.Tab .close>svg {
-  fill: var(--uc-danger);
-  width: 22px;
-  height: 22px;
-  transform: scale(0.9);
-  transition: fill 0.5s ease, filter 0.2s ease;
-  display: block;
-  left: 1px;
-  top: 1px;
+/* Centralizado no eixo vertical da linha */
+.Tab .close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  top: 0 !important;
+  bottom: 0 !important;
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+  padding: 0 !important;
 }
 
-.Tab .close:hover>svg {
+.Tab .close:hover > svg {
   fill: var(--uc-danger-hover);
-  filter: drop-shadow(0 0 1px var(--uc-danger));
+  filter: drop-shadow(0 0 10px var(--uc-danger));
 }
 
 .Tab.-loud {
@@ -171,122 +200,170 @@ body,
   0% {
     transform: scale(0.8);
   }
-
   50% {
     transform: scale(1.2);
   }
-
   100% {
     transform: scale(0.9);
   }
 }
 
-/* ===================================================================
- * ABAS ATIVAS (não fixadas)
- * =================================================================== */
-
-.Tab:not([data-pin="true"])[data-active="true"] {
+/* Aba ativa */
+.Tab[data-active="true"],
+.Tab[data-active="true"] > .body,
+.Tab[data-active="true"] .main-row {
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
 }
 
-.Tab:not([data-pin="true"])[data-active="true"] .fav {
+.Tab:not(.PinnedTab):not([data-pin="true"])[data-active="true"] .main-row {
+  border-radius: 6px !important;
+  background: linear-gradient(90deg, rgba(3, 172, 172, 0.14), rgba(3, 172, 172, 0) 85%) !important;
+}
+
+.Tab:not(.PinnedTab):not([data-pin="true"])[data-active="true"] .fav {
   position: relative !important;
-  background-color: rgba(3, 172, 172, 0.35) !important;
-  border-radius: 4px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  box-sizing: border-box !important;
   width: 24px !important;
   height: 24px !important;
   min-width: 24px !important;
-  margin-left: 4px;
-  overflow: hidden !important;
+  flex: 0 0 24px;
+  margin-left: 3px !important;
+  background-color: rgba(3, 172, 172, 0.28) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 8px rgba(3, 172, 172, 0.25);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.Tab:not([data-pin="true"])[data-active="true"] .fav>.fav-icon,
-.Tab:not([data-pin="true"])[data-active="true"] .fav>svg {
-  position: absolute !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
+.Tab[data-active="true"] .fav > .fav-icon,
+.Tab[data-active="true"] .fav > svg {
+  position: static !important;
   width: 16px !important;
   height: 16px !important;
-  min-width: 16px !important;
   margin: 0 !important;
-  vertical-align: middle !important;
-}
-
-.Tab[data-active="true"][data-loading="true"] .fav {
-  background-color: rgba(3, 172, 172, 0.2) !important;
+  transform: none !important;
 }
 
 .Tab:not([data-active="true"]) .fav {
   background-color: transparent !important;
 }
 
-.Tab[data-active="true"]:not([data-pin="true"]) .fav::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background-color: var(--uc-glow-primary);
-  box-shadow: 0 0 2px var(--uc-glow-secondary);
-  z-index: 999;
-}
-
-/* ===================================================================
- * ABAS FIXADAS (PINNED TABS)
- * =================================================================== */
-
+/* Abas fixadas */
 .PinnedTabsBar {
-  box-shadow: inset -2px 0px 3px rgba(0, 0, 0, 0.23);
+  position: relative;
+  overflow: hidden !important;
+  max-height: 26px !important;
+  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.23);
+  transition: max-height 0.1s ease;
 }
 
-/* Hover em pinned tabs inativas */
-.PinnedTab:not([data-active="true"]):hover {
+.PinnedTabsBar .Tab:not([data-active="true"]):hover {
   background-color: rgba(255, 255, 255, 0.1) !important;
   border-radius: 5px;
   transition: background-color 0.2s ease;
 }
 
-.PinnedTab:not([data-active="true"]):hover .fav {
+.PinnedTabsBar .Tab:not([data-active="true"]):hover .fav {
   transform: scale(1.05);
   transition: transform 0.15s ease;
 }
 
-/* Aba fixada ativa - fundo destacado */
-.Tab[data-pin="true"][data-active="true"] {
+/* Aba fixada ativa: fundo translúcido, sem borda */
+.PinnedTabsBar .Tab[data-active="true"] {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  box-sizing: border-box;
   border: none !important;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2) !important;
-  background-color: rgba(255, 255, 255, 0.14) !important;
-  border-radius: 5px;
-  transition: background-color 0.2s ease;
+  border-radius: 6px;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: background-color 0.25s ease;
 }
 
-/* Indicador da aba fixada ativa (ponto ciano no topo esquerdo) */
-.Tab[data-pin="true"][data-active="true"]::before {
+.PinnedTabsBar .Tab[data-active="true"] .body,
+.PinnedTabsBar .Tab[data-active="true"] .main-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.PinnedTabsBar .Tab[data-active="true"] .fav {
+  position: relative !important;
+  inset: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  flex: 0 0 16px !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Indicador da fixada ativa (ponto ciano) */
+.PinnedTabsBar .Tab[data-active="true"]::before {
   content: "●";
   position: absolute;
   top: -3px;
   left: 2px;
-  font-size: 10px;
-  color: #8ae8fc !important;
-  opacity: 1;
   z-index: 1000;
+  color: #8ae8fc !important;
+  font-size: 10px;
+  opacity: 1;
   pointer-events: none;
-  text-shadow: 0 0 5px #37c9c9;
+  text-shadow: 0 0 5px var(--uc-accent);
   transition: text-shadow 0.2s ease;
 }
 
-/* ===================================================================
- * ÍCONE DE CARREGAMENTO (LOADING)
- * =================================================================== */
+/* Barra de fixadas recolhida (expande no hover) */
+.PinnedTabsBar::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  left: 6px;
+  width: 25px;
+  height: 24px;
+  background-color: rgba(3, 172, 172, 0.35) !important;
+  background-image: url("https://cdn.jsdelivr.net/gh/ser4ph4/ser4ph4.github.io/images/1788555624_0_fixo.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 17px !important;
+  border-radius: 9px;
+  opacity: 0.98;
+  pointer-events: none;
+}
 
-.Tab[data-loading="true"] .fav>.fav-icon {
+.PinnedTabsBar > * {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.PinnedTabsBar:hover {
+  max-height: 300px !important;
+}
+
+.PinnedTabsBar:hover > * {
+  opacity: 1;
+}
+
+.PinnedTabsBar:hover::before {
+  opacity: 0;
+}
+
+/* Carregamento */
+.Tab[data-loading="true"] .fav > .fav-icon {
   opacity: 0 !important;
 }
 
@@ -297,34 +374,28 @@ body,
 .Tab[data-loading="true"] .fav::before {
   content: url("https://cdn.jsdelivr.net/gh/ser4ph4/ser4ph4.github.io/images/infinity.png") !important;
   position: absolute !important;
-  width: 100% !important;
-  height: 100% !important;
   top: 50% !important;
   left: 50% !important;
-  transform: translate(-50%, -50%) !important;
+  z-index: 1000 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  z-index: 1000 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: translate(-50%, -50%) !important;
 }
 
 .Tab .progress-spinner {
   display: none !important;
 }
 
-/* ===================================================================
- * BOOKMARKS
- * =================================================================== */
-
-.BookmarkNode[data-type="folder"]>.body>.fav>svg {
+/* Favoritos */
+.BookmarkNode[data-type="folder"] > .body > .fav > svg {
   fill: rgba(174, 23, 53, 0.9);
   opacity: 1;
 }
 
-/* ===================================================================
- * SIDEBAR COLAPSADA
- * =================================================================== */
-
+/* Sidebar recolhida */
 #root.-collapsed .Tab,
 #root.-collapsed .NewTabBtn {
   display: flex !important;
@@ -332,23 +403,41 @@ body,
   padding: 0 !important;
 }
 
-/* ===================================================================
- * BOLINHA DE NOTIFICAÇÃO/ATUALIZAÇÃO (Update Badge)
- * =================================================================== */
+#root.-collapsed .Tab .main-row {
+  justify-content: center !important;
+  gap: 0 !important;
+}
 
+#root.-collapsed .Tab .fav,
+#root.-collapsed .Tab .t-box {
+  margin: 0 !important;
+}
+
+#root.-collapsed .Tab .t-box {
+  display: none !important;
+}
+
+#root.-collapsed .Tab[data-active="true"] .main-row {
+  background: transparent !important;
+}
+
+/* Indicadores de atualização */
 .Tab .update-badge,
 .Tab[data-updated="true"] .update-badge {
-  background-color: #37c9c9 !important;
-  fill: #37c9c9 !important;
-  color: #37c9c9 !important;
   width: 7px !important;
   height: 7px !important;
+  background-color: var(--uc-accent) !important;
   border-radius: 50% !important;
+  fill: var(--uc-accent) !important;
+  color: var(--uc-accent) !important;
   opacity: 1 !important;
-  box-shadow: 0 0 6px #37c9c9 !important;
+  box-shadow: 0 0 6px var(--uc-accent) !important;
   z-index: 10 !important;
 }
 
+.PinnedTabsBar .Tab .update-badge,
+.PinnedTabsBar .Tab[data-updated="true"] .update-badge,
+.PinnedTabsBar .Tab .fav .update-badge,
 .PinnedTab .update-badge,
 .PinnedTab[data-updated="true"] .update-badge,
 .PinnedTab .fav .update-badge {
@@ -359,50 +448,4 @@ body,
   fill: #ff4757 !important;
   box-shadow: 0 0 6px #ff4757 !important;
   border: 1px solid rgba(0, 0, 0, 0.3) !important;
-}
-
-/* ===================================================================
- * PINNED TABS RECOLHIDAS (expande no hover)
- * =================================================================== */
-
-.PinnedTabsBar {
-  position: relative;
-  overflow: hidden !important;
-  max-height: 26px !important;
-  transition: max-height 0.1s ease;
-}
-
-.PinnedTabsBar::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 6px;
-  right: 1px;
-  width: 25px;
-  height: 24px;
-  background-color: rgba(3, 172, 172, 0.35) !important;
-  background-image: url("https://cdn.jsdelivr.net/gh/ser4ph4/ser4ph4.github.io/images/1788555624_0_fixo.svg");
-  background-size: 17px !important;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 9px;
-  opacity: 0.98;
-  pointer-events: none;
-}
-
-.PinnedTabsBar>* {
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.PinnedTabsBar:hover {
-  max-height: 300px !important;
-}
-
-.PinnedTabsBar:hover>* {
-  opacity: 1;
-}
-
-.PinnedTabsBar:hover::before {
-  opacity: 0;
 }
