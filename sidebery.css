@@ -1,83 +1,94 @@
-/* Sidebery Dark — Ser4ph4 — 30/11/2026 */
+/* Sidebery Dark — Ser4ph4 */
 
 :root {
-  --fundo-sidebery: #0a0a0e;
-  --uc-surface-alt: #2a2a41;
-  --uc-status-color: rgb(96, 199, 130);
-  --uc-danger: orangered;
-  --uc-danger-hover: tomato;
-  --uc-accent: #37c9c9;
+  color-scheme: dark;
+
+  --sb-bg: #0b0c10;
+  --sb-surface: #171a22;
+  --sb-surface-raised: #202531;
+  --sb-surface-hover: rgba(255, 255, 255, 0.065);
+  --sb-border: rgba(255, 255, 255, 0.09);
+  --sb-text: #e4e8ef;
+  --sb-muted: #a8b0bd;
+  --sb-accent: #48d4d4;
+  --sb-accent-bright: #8ae8fc;
+  --sb-danger: #ff694f;
+  --sb-danger-hover: #ff8b78;
+  --sb-success: #60c782;
+  --sb-radius-sm: 6px;
+  --sb-radius-md: 10px;
+  --sb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sb-duration: 180ms;
+
+  --fundo-sidebery: var(--sb-bg);
+  --uc-surface-alt: var(--sb-surface-raised);
+  --uc-status-color: var(--sb-success);
+  --uc-danger: var(--sb-danger);
+  --uc-danger-hover: var(--sb-danger-hover);
+  --uc-accent: var(--sb-accent);
 }
 
-/* Tema */
 #root.root {
-  --toolbar-el-overlay-active-bg: rgba(255, 255, 255, 0);
-  --toolbar-bg: var(--fundo-sidebery) !important;
-  --frame-bg: var(--fundo-sidebery) !important;
+  --toolbar-el-overlay-active-bg: transparent;
+  --toolbar-bg: var(--sb-bg) !important;
+  --frame-bg: var(--sb-bg) !important;
 
   --bookmarks-margin: 2px;
   --bookmarks-bookmark-height: 30px;
   --bookmarks-folder-height: 30px;
   --bookmarks-separator-height: 17px;
-  --bookmarks-node-activated-fg: #ccc;
-  --bookmarks-bookmark-font: 0.9333rem sans-serif;
-  --bookmarks-folder-font: 0.9399rem sans-serif;
-  --bookmarks-border-radius: 5px;
+  --bookmarks-node-activated-fg: var(--sb-text);
+  --bookmarks-bookmark-font: 0.94rem system-ui, sans-serif;
+  --bookmarks-folder-font: 0.94rem system-ui, sans-serif;
+  --bookmarks-border-radius: var(--sb-radius-sm);
 
   --tabs-indent: 10px;
   --tabs-pinned-height: 30px;
   --tabs-pinned-width: 33px;
   --tabs-margin: 3px;
-  --tabs-font: 0.9955rem sans-serif;
-  --tabs-border-radius: 3px;
-  --tabs-activated-bg: var(--uc-surface-alt);
-  --tabs-activated-shadow:
-    0 1px 2px -1px rgba(0, 0, 0, 0.282),
-    inset 0 0 0 1px rgb(62, 62, 63),
-    inset 2px 0 0 0 rgb(62, 62, 63);
-  --tabs-activated-color-layer-opacity: 0.2;
+  --tabs-font: 0.94rem system-ui, sans-serif;
+  --tabs-border-radius: var(--sb-radius-sm);
+  --tabs-activated-bg: var(--sb-surface-raised);
+  --tabs-activated-shadow: inset 3px 0 0 var(--sb-accent);
+  --tabs-activated-color-layer-opacity: 0.14;
   --tabs-lvl-opacity: 0.9;
-  --tabs-progress-bg: var(--uc-status-color);
+  --tabs-progress-bg: var(--sb-success);
   --tabs-audio-btn-width: 0px;
-  --tabs-count-font: 0.5625rem sans-serif;
+  --tabs-count-font: 0.5625rem system-ui, sans-serif;
 
-  /* Botões de painel menores para caber na sidebar de 36px */
   --nav-btn-width: 25px;
   --nav-btn-height: 28px;
   --nav-btn-margin: 2px;
   --nav-btn-len-margin: 0px;
   --nav-btn-border-radius: 8px 0 8px 0;
-  --nav-btn-active-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.071),
-    0 1px 3px 0 rgba(0, 0, 0, 0.212);
-  --nav-btn-accent: var(--uc-status-color);
+  --nav-btn-active-bg: rgba(72, 212, 212, 0.14);
+  --nav-btn-active-shadow: inset 0 0 0 1px rgba(72, 212, 212, 0.24);
+  --nav-btn-accent: var(--sb-success);
   --nav-delimiter-size: 19px;
-  --nav-hidden-btn-border-radius: 4px;
+  --nav-hidden-btn-border-radius: var(--sb-radius-sm);
   --nav-hidden-panels-popup-margin: 3px;
 
   --ctx-menu-padding: 7px;
-  --ctx-menu-font: 0.975rem sans-serif;
-  --ctx-menu-border-radius: 10px;
-  --ctx-menu-opt-border-radius: 3px;
-  --ctx-menu-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.086),
-    0 1px 16px 0 rgba(0, 0, 0, 0.282);
+  --ctx-menu-font: 0.94rem system-ui, sans-serif;
+  --ctx-menu-border-radius: var(--sb-radius-md);
+  --ctx-menu-opt-border-radius: var(--sb-radius-sm);
+  --ctx-menu-shadow: 0 0 0 1px var(--sb-border), 0 12px 32px rgba(0, 0, 0, 0.42);
 
   --history-item-margin: 3px;
-  --history-item-border-radius: 5px;
+  --history-item-border-radius: var(--sb-radius-sm);
   --history-item-padding-right: 1px;
 
-  --ntb-border-radius: 59px;
+  --ntb-border-radius: 999px;
   --ntb-btn-height: 32px;
   --scroll-progress-height: 17px;
-  --scroll-progress-bg: var(--uc-accent);
-  --popup-scrollbar-color: rgba(255, 255, 255, 0.275);
-  --notification-border-radius: 4px;
+  --scroll-progress-bg: var(--sb-accent);
+  --popup-scrollbar-color: rgba(255, 255, 255, 0.28);
+  --notification-border-radius: var(--sb-radius-sm);
   --notification-margin: 4px;
   --general-margin: 1px;
-  --general-border-radius: 5px;
-  --d-slow: 0.3s;
-  --accent: var(--uc-accent);
+  --general-border-radius: var(--sb-radius-sm);
+  --d-slow: 280ms;
+  --accent: var(--sb-accent);
 }
 
 /* Base e navegação */
@@ -89,46 +100,69 @@ body,
 .TabsPanel,
 .BookmarksPanel,
 .HistoryPanel {
-  background-color: var(--fundo-sidebery) !important;
+  background-color: var(--sb-bg) !important;
 }
 
 .NavigationBar {
-  padding: 1px !important;
   box-sizing: border-box;
-  overflow: hidden;
+  min-width: 0;
+  overflow: visible !important;
+  padding: 2px !important;
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Botões de painel centralizados e ícones menores */
 .NavigationBar .Btn {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  min-width: var(--nav-btn-width, 25px) !important;
+  min-height: var(--nav-btn-height, 28px) !important;
+  margin-inline: auto !important;
   padding: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  transition: background-color var(--sb-duration) var(--sb-ease), color var(--sb-duration) var(--sb-ease);
 }
 
-.NavigationBar svg,
-.NavigationBar img {
+.NavigationBar .Btn[data-active="true"],
+.NavigationBar .Btn.-active {
+  background-color: var(--nav-btn-active-bg) !important;
+  box-shadow: var(--nav-btn-active-shadow) !important;
+}
+
+.NavigationBar .Btn svg,
+.NavigationBar .Btn img {
+  display: block;
+  flex: 0 0 16px;
   width: 16px !important;
   height: 16px !important;
   min-width: 16px !important;
+  object-fit: contain;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .BottomBar {
   display: none;
 }
 
+:where(.Btn, .Tab, .BookmarkNode, button, a):focus-visible {
+  outline: 2px solid var(--sb-accent) !important;
+  outline-offset: 2px;
+}
+
 /* Abas */
 .Tab {
   min-height: 30px;
+  border-radius: var(--sb-radius-sm);
+  transition: background-color var(--sb-duration) var(--sb-ease), opacity var(--sb-duration) var(--sb-ease);
 }
 
-.PinnedTabsBar .Tab {
-  min-height: 0 !important;
+.Tab:not([data-active="true"]):hover .main-row {
+  background-color: var(--sb-surface-hover) !important;
+  border-radius: var(--sb-radius-sm);
 }
 
 .Tab:not(.PinnedTab):not([data-pin="true"]) .main-row {
@@ -139,10 +173,11 @@ body,
   gap: 0 !important;
 }
 
-/* Alinhamento dos ícones com o ícone de fixadas */
 .Tab:not(.PinnedTab):not([data-pin="true"]) .fav {
   margin-left: 2px;
   margin-right: 6px;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .Tab:not(.PinnedTab):not([data-pin="true"]) .t-box {
@@ -152,25 +187,53 @@ body,
 }
 
 .Tab:not(.PinnedTab):not([data-pin="true"]) .title {
-  white-space: nowrap !important;
   overflow: hidden;
+  white-space: nowrap !important;
+  color: var(--sb-muted);
+  text-overflow: ellipsis;
+  transition: color var(--sb-duration) var(--sb-ease);
 }
 
-.Tab .title {
-  font-family: "Fira Code", "Liberation Mono", monospace;
-  background: linear-gradient(90deg, var(--tabs-normal-fg, #cfcfd6) 60%, transparent 95%);
-  background-clip: text;
-  color: transparent;
-  transition: color 0.25s ease, text-shadow 0.25s ease;
+.Tab[data-active="true"],
+.Tab[data-active="true"] > .body,
+.Tab[data-active="true"] .main-row {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.Tab:not(.PinnedTab):not([data-pin="true"])[data-active="true"] .main-row {
+  border-radius: var(--sb-radius-sm) !important;
+  background: linear-gradient(90deg, rgba(72, 212, 212, 0.14), rgba(72, 212, 212, 0.02) 78%, transparent) !important;
+  box-shadow: inset 2px 0 0 var(--sb-accent) !important;
+}
+
+.Tab[data-active="true"] .fav {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.Tab[data-active="true"] .fav > .fav-icon,
+.Tab[data-active="true"] .fav > svg {
+  position: static !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .Tab[data-active="true"] .title {
-  font-family: "SF Pro", "Inter", "Ubuntu", system-ui, sans-serif !important;
-  font-size: 16px;
-  font-weight: 400;
+  color: var(--sb-accent-bright) !important;
+  font-family: "SF Pro", Inter, Ubuntu, system-ui, sans-serif !important;
+  font-size: 0.96rem;
+  font-weight: 600;
   text-align: left;
-  color: #8ae8fc;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 .Tab[data-active="true"] .t-box,
@@ -183,16 +246,9 @@ body,
 }
 
 .Tab[data-discarded="true"] .body {
-  opacity: 0.67;
+  opacity: 0.62;
 }
 
-/* Botão de fechar */
-.Tab .close:hover {
-  background-color: rgba(255, 69, 0, 0.1);
-  transform: scale(0.9);
-}
-
-/* Centralizado no eixo vertical da linha */
 .Tab .close {
   display: flex;
   align-items: center;
@@ -203,74 +259,29 @@ body,
   height: 24px;
   top: 0 !important;
   bottom: 0 !important;
-  margin-top: auto !important;
-  margin-bottom: auto !important;
+  margin-block: auto !important;
   padding: 0 !important;
+  border-radius: 5px;
+  transition: background-color var(--sb-duration) var(--sb-ease), transform var(--sb-duration) var(--sb-ease);
+}
+
+.Tab .close:hover {
+  background-color: color-mix(in srgb, var(--sb-danger) 16%, transparent);
+  transform: scale(0.94);
 }
 
 .Tab .close:hover > svg {
   fill: var(--uc-danger-hover);
-  filter: drop-shadow(0 0 10px var(--uc-danger));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--sb-danger) 60%, transparent));
 }
 
-.Tab.-loud {
-  animation: audio-animation 1s infinite;
+.Tab.-loud .fav {
+  animation: audio-pulse 1.5s ease-in-out infinite;
 }
 
-@keyframes audio-animation {
-  0% {
-    transform: scale(0.8);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(0.9);
-  }
-}
-
-/* Aba ativa */
-.Tab[data-active="true"],
-.Tab[data-active="true"] > .body,
-.Tab[data-active="true"] .main-row {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-.Tab:not(.PinnedTab):not([data-pin="true"])[data-active="true"] .main-row {
-  border-radius: 6px !important;
-  background: linear-gradient(90deg, rgba(3, 172, 172, 0.14), rgba(3, 172, 172, 0) 85%) !important;
-}
-
-.Tab:not(.PinnedTab):not([data-pin="true"])[data-active="true"] .fav {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  width: 24px !important;
-  height: 24px !important;
-  min-width: 24px !important;
-  flex: 0 0 24px;
-  margin-left: 3px !important;
-  background-color: rgba(3, 172, 172, 0.28) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 0 8px rgba(3, 172, 172, 0.25);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.Tab[data-active="true"] .fav > .fav-icon,
-.Tab[data-active="true"] .fav > svg {
-  position: static !important;
-  width: 16px !important;
-  height: 16px !important;
-  margin: 0 !important;
-  transform: none !important;
-}
-
-.Tab:not([data-active="true"]) .fav {
-  background-color: transparent !important;
+@keyframes audio-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--sb-accent) 70%, transparent)); }
 }
 
 /* Abas fixadas */
@@ -279,29 +290,34 @@ body,
   overflow: hidden !important;
   max-height: 26px !important;
   box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.23);
-  transition: max-height 0.1s ease;
+  transition: max-height 220ms var(--sb-ease);
+}
+
+.PinnedTabsBar .Tab {
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  border-radius: 8px !important;
 }
 
 .PinnedTabsBar .Tab:not([data-active="true"]):hover {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border-radius: 5px;
-  transition: background-color 0.2s ease;
+  background-color: var(--sb-surface-hover) !important;
+  border-radius: var(--sb-radius-sm);
 }
 
 .PinnedTabsBar .Tab:not([data-active="true"]):hover .fav {
-  transform: scale(1.05);
-  transition: transform 0.15s ease;
+  transform: scale(1.06);
+  transition: transform var(--sb-duration) var(--sb-ease);
 }
 
-/* Aba fixada ativa: fundo translúcido, sem borda */
 .PinnedTabsBar .Tab[data-active="true"] {
-  background-color: rgba(255, 255, 255, 0.1) !important;
   box-sizing: border-box;
   border: none !important;
-  border-radius: 6px;
-  box-shadow: none !important;
+  border-radius: var(--sb-radius-sm);
   outline: none !important;
-  transition: background-color 0.25s ease;
+  background-color: rgba(72, 212, 212, 0.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(72, 212, 212, 0.2) !important;
 }
 
 .PinnedTabsBar .Tab[data-active="true"] .body,
@@ -311,78 +327,85 @@ body,
   justify-content: center !important;
   width: 100% !important;
   height: 100% !important;
-  padding: 0 !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
   margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .PinnedTabsBar .Tab[data-active="true"] .fav {
   position: relative !important;
   inset: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  box-sizing: border-box !important;
   width: 16px !important;
   height: 16px !important;
   min-width: 16px !important;
   flex: 0 0 16px !important;
-  background-color: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
   border-radius: 0 !important;
+  background: transparent !important;
   box-shadow: none !important;
 }
 
-/* Indicador da fixada ativa (ponto ciano) */
 .PinnedTabsBar .Tab[data-active="true"]::before {
-  content: "●";
+  content: "";
   position: absolute;
-  top: -3px;
-  left: 2px;
-  z-index: 1000;
-  color: #8ae8fc !important;
-  font-size: 10px;
-  opacity: 1;
+  top: 3px;
+  left: 3px;
+  z-index: 2;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sb-accent-bright);
+  box-shadow: 0 0 7px var(--sb-accent);
   pointer-events: none;
-  text-shadow: 0 0 5px var(--uc-accent);
-  transition: text-shadow 0.2s ease;
 }
 
-/* Barra de fixadas recolhida (expande no hover) */
 .PinnedTabsBar::before {
   content: "";
   position: absolute;
-  top: 0px;
+  top: 0;
   left: 1px;
   width: 25px;
   height: 25px;
-  background-color: rgba(3, 172, 172, 0.35) !important;
+  border-radius: 9px;
+  background-color: rgba(72, 212, 212, 0.24);
   background-image: url("https://cdn.jsdelivr.net/gh/ser4ph4/ser4ph4.github.io/images/1788555624_0_fixo.svg");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 17px !important;
-  border-radius: 9px;
+  background-size: 17px;
   opacity: 0.98;
   pointer-events: none;
+  transition: opacity var(--sb-duration) var(--sb-ease);
 }
 
 .PinnedTabsBar > * {
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--sb-duration) var(--sb-ease);
 }
 
-.PinnedTabsBar:hover {
+.PinnedTabsBar:hover,
+.PinnedTabsBar:focus-within {
   max-height: 300px !important;
 }
 
-.PinnedTabsBar:hover > * {
+.PinnedTabsBar:hover > *,
+.PinnedTabsBar:focus-within > * {
   opacity: 1;
 }
 
-.PinnedTabsBar:hover::before {
+.PinnedTabsBar:hover::before,
+.PinnedTabsBar:focus-within::before {
   opacity: 0;
 }
 
-/* Carregamento */
+/* Carregamento, favoritos, badges e sidebar recolhida */
 .Tab[data-loading="true"] .fav > .fav-icon {
   opacity: 0 !important;
 }
@@ -396,7 +419,7 @@ body,
   position: absolute !important;
   top: 50% !important;
   left: 50% !important;
-  z-index: 1000 !important;
+  z-index: 2 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -409,13 +432,11 @@ body,
   display: none !important;
 }
 
-/* Favoritos */
 .BookmarkNode[data-type="folder"] > .body > .fav > svg {
-  fill: rgba(174, 23, 53, 0.9);
+  fill: #d46a83;
   opacity: 1;
 }
 
-/* Sidebar recolhida */
 #root.-collapsed .Tab,
 #root.-collapsed .NewTabBtn {
   display: flex !important;
@@ -439,20 +460,20 @@ body,
 
 #root.-collapsed .Tab[data-active="true"] .main-row {
   background: transparent !important;
+  box-shadow: none !important;
 }
 
-/* Indicadores de atualização */
 .Tab .update-badge,
 .Tab[data-updated="true"] .update-badge {
+  z-index: 10 !important;
   width: 7px !important;
   height: 7px !important;
-  background-color: var(--uc-accent) !important;
   border-radius: 50% !important;
-  fill: var(--uc-accent) !important;
-  color: var(--uc-accent) !important;
+  background-color: var(--sb-accent) !important;
+  color: var(--sb-accent) !important;
+  fill: var(--sb-accent) !important;
   opacity: 1 !important;
-  box-shadow: 0 0 6px var(--uc-accent) !important;
-  z-index: 10 !important;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--sb-accent) 75%, transparent) !important;
 }
 
 .PinnedTabsBar .Tab .update-badge,
@@ -464,8 +485,19 @@ body,
   position: absolute !important;
   top: 2px !important;
   right: 2px !important;
-  background-color: #ff4757 !important;
-  fill: #ff4757 !important;
-  box-shadow: 0 0 6px #ff4757 !important;
-  border: 1px solid rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(0, 0, 0, 0.45) !important;
+  background-color: #ff5364 !important;
+  fill: #ff5364 !important;
+  box-shadow: 0 0 6px rgba(255, 83, 100, 0.7) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
