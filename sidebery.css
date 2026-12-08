@@ -91,7 +91,6 @@
   --accent: var(--sb-accent);
 }
 
-/* Base e navegação */
 #root,
 body,
 .Sidebar,
@@ -104,10 +103,14 @@ body,
 }
 
 .NavigationBar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
   box-sizing: border-box;
+  width: 100% !important;
   min-width: 0;
   overflow: visible !important;
-  padding: 2px !important;
+  padding: 2px 0 2px 6px !important;
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -119,9 +122,11 @@ body,
   justify-content: center !important;
   box-sizing: border-box !important;
   flex: 0 0 auto !important;
+  width: var(--nav-btn-width, 25px) !important;
+  height: var(--nav-btn-height, 28px) !important;
   min-width: var(--nav-btn-width, 25px) !important;
   min-height: var(--nav-btn-height, 28px) !important;
-  margin-inline: auto !important;
+  margin: 0 !important;
   padding: 0 !important;
   transition: background-color var(--sb-duration) var(--sb-ease), color var(--sb-duration) var(--sb-ease);
 }
@@ -153,7 +158,6 @@ body,
   outline-offset: 2px;
 }
 
-/* Abas */
 .Tab {
   min-height: 30px;
   border-radius: var(--sb-radius-sm);
@@ -174,7 +178,7 @@ body,
 }
 
 .Tab:not(.PinnedTab):not([data-pin="true"]) .fav {
-  margin-left: 2px;
+  margin-left: 6px;
   margin-right: 6px;
   background: transparent !important;
   box-shadow: none !important;
@@ -212,6 +216,9 @@ body,
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
   background: transparent !important;
   box-shadow: none !important;
 }
@@ -284,20 +291,21 @@ body,
   50% { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--sb-accent) 70%, transparent)); }
 }
 
-/* Abas fixadas */
 .PinnedTabsBar {
   position: relative;
   overflow: hidden !important;
-  max-height: 26px !important;
+  max-height: 30px !important;
+  margin-left: 6px;
   box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.23);
   transition: max-height 220ms var(--sb-ease);
 }
 
 .PinnedTabsBar .Tab {
   box-sizing: border-box !important;
-  min-height: 0 !important;
-  min-width: 28px !important;
-  min-height: 28px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
   border-radius: 8px !important;
 }
 
@@ -405,7 +413,6 @@ body,
   opacity: 0;
 }
 
-/* Carregamento, favoritos, badges e sidebar recolhida */
 .Tab[data-loading="true"] .fav > .fav-icon {
   opacity: 0 !important;
 }
@@ -440,27 +447,44 @@ body,
 #root.-collapsed .Tab,
 #root.-collapsed .NewTabBtn {
   display: flex !important;
+  align-items: center !important;
   justify-content: center !important;
+  width: 100% !important;
+  margin-inline: 0 !important;
   padding: 0 !important;
 }
 
+#root.-collapsed .Tab .body,
 #root.-collapsed .Tab .main-row {
+  display: flex !important;
+  align-items: center !important;
   justify-content: center !important;
+  width: 26px !important;
+  height: 28px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
   gap: 0 !important;
 }
 
-#root.-collapsed .Tab .fav,
-#root.-collapsed .Tab .t-box {
+#root.-collapsed .Tab .fav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 16px !important;
+  height: 16px !important;
   margin: 0 !important;
+  padding: 0 !important;
 }
 
 #root.-collapsed .Tab .t-box {
   display: none !important;
+  margin: 0 !important;
 }
 
 #root.-collapsed .Tab[data-active="true"] .main-row {
-  background: transparent !important;
-  box-shadow: none !important;
+  border-radius: var(--sb-radius-sm) !important;
+  background: rgba(72, 212, 212, 0.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(72, 212, 212, 0.24) !important;
 }
 
 .Tab .update-badge,
