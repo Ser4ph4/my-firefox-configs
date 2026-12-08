@@ -293,20 +293,28 @@ body,
 
 .PinnedTabsBar {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   overflow: hidden !important;
-  max-height: 30px !important;
+  max-height: 36px !important;
   margin-left: 6px;
+  padding: 4px 0 !important;
   box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.23);
   transition: max-height 220ms var(--sb-ease);
 }
 
 .PinnedTabsBar .Tab {
+  position: relative !important;
   box-sizing: border-box !important;
   width: 26px !important;
   height: 26px !important;
   min-width: 26px !important;
   min-height: 26px !important;
+  margin: 0 2px !important;
+  padding: 0 !important;
   border-radius: 8px !important;
+  overflow: visible !important;
 }
 
 .PinnedTabsBar .Tab:not([data-active="true"]):hover {
@@ -328,8 +336,11 @@ body,
   box-shadow: inset 0 0 0 1px rgba(72, 212, 212, 0.2) !important;
 }
 
-.PinnedTabsBar .Tab[data-active="true"] .body,
-.PinnedTabsBar .Tab[data-active="true"] .main-row {
+.PinnedTabsBar .Tab .body,
+.PinnedTabsBar .Tab .main-row {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -343,7 +354,7 @@ body,
   box-shadow: none !important;
 }
 
-.PinnedTabsBar .Tab[data-active="true"] .fav {
+.PinnedTabsBar .Tab .fav {
   position: relative !important;
   inset: auto !important;
   display: flex !important;
@@ -378,7 +389,7 @@ body,
 .PinnedTabsBar::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 5px;
   left: 1px;
   width: 25px;
   height: 25px;
