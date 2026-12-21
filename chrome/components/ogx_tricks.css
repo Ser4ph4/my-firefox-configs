@@ -1,8 +1,22 @@
-/* Firefox userChrome.css — Debian / Linux
- * Revisão: 21/12/2026
- * Organização: variáveis > sidebar > barra de endereço > efeitos >
- *              estilos gerais > dimmer > acessibilidade (sempre por último)
- */
+/* ==========================================================================
+   Firefox userChrome.css — Debian / Linux (Firefox 162)
+   Revisão: 21/12/2026
+
+   1. Variáveis
+   2. Sidebar (Sidebery)
+   3. Barra de endereço
+      3.1 Forma e tipografia
+      3.2 Ações recolhidas
+      3.3 Tipo de conexão/página
+      3.4 Ícones de confiança e proteção
+      3.5 Realce dos controles
+      3.6 Barra aberta (dropdown)
+      3.7 Dimmer da página
+   4. Efeitos e animações
+   5. Estilos gerais
+   6. Painel de status
+   7. Acessibilidade (manter por último)
+   ========================================================================== */
 
 
 /* ==========================================================================
@@ -10,9 +24,6 @@
    ========================================================================== */
 
 :root {
-  --general-color: #fa1e4e;
-  /* não usada neste arquivo */
-
   /* Sidebery */
   --uc-sidebar-width: 30px;
   --uc-sidebar-hover-width: 220px;
@@ -21,8 +32,9 @@
   --uc-autohide-easing: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Cores e superfícies */
-  --uc-glow-primary: rgba(28, 184, 8, 0.685);
   --uc-bg: #0a0a0e;
+  --uc-border: #2a2a33;
+  --uc-glow-primary: rgba(28, 184, 8, 0.685);
   --uc-status-color: rgb(96, 199, 130);
 
   /* Barra de endereço */
@@ -41,7 +53,7 @@
 
 /* ==========================================================================
    2. SIDEBAR — SIDEBERY
-   O espaço reservado permanece estreito; a sidebar expande ao passar o mouse.
+   O espaço reservado fica estreito; a sidebar expande ao passar o mouse.
    ========================================================================== */
 
 #sidebar-box {
@@ -67,8 +79,8 @@
     min-width var(--uc-autohide-duration) var(--uc-autohide-easing) var(--uc-autohide-sidebar-delay) !important;
 }
 
-#sidebar-box:hover>#sidebar,
-#sidebar-box:hover>.sidebar-browser-stack>#sidebar {
+#sidebar-box:hover > #sidebar,
+#sidebar-box:hover > .sidebar-browser-stack > #sidebar {
   min-width: var(--uc-sidebar-hover-width) !important;
   transition-delay: 0ms !important;
 }
@@ -90,8 +102,8 @@
 
 /* --- 3.1 Forma e tipografia ---------------------------------------------- */
 
-#urlbar-background,
 #urlbar,
+#urlbar-background,
 #urlbar-input-container,
 .urlbar-input-container,
 #searchbar,
@@ -115,7 +127,7 @@
   background-color: rgba(182, 179, 179, 0.96) !important;
 }
 
-.urlbar:not([focused]) .urlbar-input-box[domaindir="ltr"]>#urlbar-input {
+.urlbar:not([focused]) .urlbar-input-box[domaindir="ltr"] > #urlbar-input {
   direction: ltr !important;
   margin-inline-start: 20px !important;
 }
@@ -130,8 +142,7 @@
   font-size: 0.8em;
 }
 
-
-/* --- 3.2 Ações da barra: recolhidas até o hover ou abertura -------------- */
+/* --- 3.2 Ações recolhidas até o hover ou abertura ------------------------ */
 
 .urlbar-page-action {
   box-sizing: border-box !important;
@@ -145,11 +156,10 @@
 
 #urlbar:hover .urlbar-page-action,
 .urlbar-page-action[open],
-.urlbar-page-action[open]~.urlbar-page-action {
+.urlbar-page-action[open] ~ .urlbar-page-action {
   margin-inline-end: var(--uc-urlbar-action-gap) !important;
   opacity: 1;
 }
-
 
 /* --- 3.3 Identificação visual do tipo de conexão/página ------------------ */
 
@@ -158,43 +168,42 @@
   padding-inline: 5px 3px !important;
 }
 
-#identity-box[pageproxystate="valid"].unknownIdentity~.urlbar-input-box {
+#identity-box[pageproxystate="valid"].unknownIdentity ~ .urlbar-input-box {
   border-radius: 5px !important;
   color: orange;
   background-color: rgba(80, 67, 3, 0.4);
   font-style: oblique;
 }
 
-#identity-box[pageproxystate="valid"].notSecure~.urlbar-input-box {
+#identity-box[pageproxystate="valid"].notSecure ~ .urlbar-input-box {
   border-radius: 5px !important;
   color: orangered;
   background-color: rgba(255, 68, 0, 0.23);
 }
 
-#identity-box[pageproxystate="valid"].secure~.urlbar-input-box {
+#identity-box[pageproxystate="valid"].secure ~ .urlbar-input-box {
   color: rgba(12, 170, 25, 0.6);
 }
 
-#identity-box[pageproxystate="valid"].extensionPage~.urlbar-input-box {
+#identity-box[pageproxystate="valid"].extensionPage ~ .urlbar-input-box {
   border-radius: 5px !important;
   color: rgb(5, 187, 233);
   background-color: rgba(42, 86, 97, 0.45);
 }
 
-#identity-box[pageproxystate="valid"]:is(.localResource, .chromeUI)~.urlbar-input-box {
+#identity-box[pageproxystate="valid"]:is(.localResource, .chromeUI) ~ .urlbar-input-box {
   border-radius: 5px !important;
   color: rgb(214, 160, 240);
   background-color: rgba(169, 49, 224, 0.32);
 }
 
-#identity-box.verifiedDomain~.urlbar-input-box {
-  border-radius: 10px !important;
+#identity-box.verifiedDomain ~ .urlbar-input-box {
+  border-radius: var(--uc-urlbar-radius) !important;
   background-color: rgba(50, 255, 50, 0.13);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.25),
     0 0 2px #000;
 }
-
 
 /* --- 3.4 Ícones de confiança e proteção contra rastreamento -------------- */
 
@@ -211,46 +220,47 @@
   order: 0 !important;
 }
 
-:is(#urlbar-input-container, .urlbar-input-container)[pageproxystate="valid"] #tracking-protection-icon-box>#tracking-protection-icon {
-  fill: #40aa40b7 !important;
-}
+:is(#urlbar-input-container, .urlbar-input-container)[pageproxystate="valid"] {
+  & #tracking-protection-icon-box > #tracking-protection-icon {
+    fill: #40aa40b7 !important;
+  }
 
-:is(#urlbar-input-container, .urlbar-input-container)[pageproxystate="valid"] #tracking-protection-icon-box[hasException]>#tracking-protection-icon {
-  fill: orangered !important;
-}
+  & #tracking-protection-icon-box[hasException] > #tracking-protection-icon {
+    fill: orangered !important;
+  }
 
-:is(#urlbar-input-container, .urlbar-input-container)[pageproxystate="valid"] #tracking-protection-icon-box:not([hasException])[active]>#tracking-protection-icon {
-  fill: #40aa4075 !important;
+  & #tracking-protection-icon-box:not([hasException])[active] > #tracking-protection-icon {
+    fill: #40aa4075 !important;
+  }
 }
-
 
 /* --- 3.5 Realce dos controles (hover / aberto / pressionado) ------------- */
 
-#urlbar-revert-button-container:not([disabled]):is(:hover, [open], :hover:active),
-.urlbar-page-action:not([disabled]):is(:hover, [open], :hover:active),
-.urlbar-go-button:not([disabled]):is(:hover, [open], :hover:active),
-.search-go-button:not([disabled]):is(:hover, [open], :hover:active),
-.searchbar-textbox::-moz-search-clear-button:not([disabled]):is(:hover, [open], :hover:active),
-.urlbar-input::-moz-search-clear-button:not([disabled]):is(:hover, [open], :hover:active),
-.identity-box-button:not([disabled]):is(:hover, [open], :hover:active),
-#trust-icon-container:not([disabled]):is(:hover, [open], :hover:active),
-#tracking-protection-icon-container:not([disabled]):is(:hover, [open], :hover:active) {
+#urlbar-revert-button-container:not([disabled]):is(:hover, [open]),
+.urlbar-page-action:not([disabled]):is(:hover, [open]),
+.urlbar-go-button:not([disabled]):is(:hover, [open]),
+.search-go-button:not([disabled]):is(:hover, [open]),
+.searchbar-textbox::-moz-search-clear-button:not([disabled]):is(:hover, [open]),
+.urlbar-input::-moz-search-clear-button:not([disabled]):is(:hover, [open]),
+.identity-box-button:not([disabled]):is(:hover, [open]),
+#trust-icon-container:not([disabled]):is(:hover, [open]),
+#tracking-protection-icon-container:not([disabled]):is(:hover, [open]) {
   padding: 1px;
   outline-color: var(--toolbarbutton-outline-color-active) !important;
   color: var(--urlbar-box-text-color-active) !important;
   background-color: rgba(112, 103, 105, 0.4) !important;
 }
 
-/* Botões de identidade/proteção — hover mais suave e ícone menor */
+/* Identidade e proteção: hover mais suave e área menor */
 .identity-box-button,
 #trust-icon-container,
 #tracking-protection-icon-container {
   &:hover:not([open="true"]) {
-    background-color: rgba(151, 144, 145, 0.25) !important;
-    color: var(--urlbar-box-text-color-hover);
-    outline-color: var(--toolbarbutton-outline-color-hover);
     width: 22px !important;
     height: 22px !important;
+    color: var(--urlbar-box-text-color-hover);
+    background-color: rgba(151, 144, 145, 0.25) !important;
+    outline-color: var(--toolbarbutton-outline-color-hover);
   }
 }
 
@@ -263,60 +273,97 @@
 .urlbar-input::-moz-search-clear-button {
   width: var(--urlbar-basic-component-size);
   height: var(--urlbar-basic-component-size);
+  align-items: center;
+  justify-content: center;
   border-radius: var(--urlbar-inner-border-radius);
   color: inherit;
   outline: var(--toolbarbutton-outline);
   outline-offset: var(--toolbarbutton-outline-offset);
-  align-items: center;
-  justify-content: center;
 
   &:not([disabled]):hover {
-    background-color: rgba(151, 144, 145, 0.25) !important;
-    color: var(--urlbar-box-text-color-hover);
-    outline-color: var(--toolbarbutton-outline-color-hover);
     width: 22px !important;
     height: 22px !important;
+    color: var(--urlbar-box-text-color-hover);
+    background-color: rgba(151, 144, 145, 0.25) !important;
+    outline-color: var(--toolbarbutton-outline-color-hover);
   }
 }
 
-.urlbarView {
-  background-color: transparent !important;
+/* --- 3.6 Barra aberta (dropdown) ----------------------------------------- */
+
+:is(#urlbar, .urlbar):is([open], [breakout-extend]) {
+  /* Topo: borda em cima e nas laterais, com folga acima do campo */
+  & > :is(#urlbar-background, .urlbar-background) {
+    margin-top: -4px !important;
+    background: var(--uc-bg) !important;
+    border: 1px solid var(--uc-border) !important;
+    border-bottom: 0 !important;
+    border-radius: var(--uc-urlbar-radius) var(--uc-urlbar-radius) 0 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Lista: borda nas laterais e embaixo */
+  & .urlbarView {
+    margin-block: 0 !important;
+    margin-inline: 0 !important;
+    background: var(--uc-bg) !important;
+    border: 1px solid var(--uc-border) !important;
+    border-top: 0 !important;
+    border-radius: 0 0 var(--uc-urlbar-radius) var(--uc-urlbar-radius) !important;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5) !important;
+  }
 }
 
-:is(#urlbar, .urlbar):is([open], [breakout-extend])> :is(#urlbar-background, .urlbar-background) {
-  background-color: var(--uc-bg) !important;
-  border: 0 !important;
-  outline: none !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5) !important;
-  border-radius: var(--uc-urlbar-radius) !important;
-  overflow: clip !important;
+/* --- 3.7 Dimmer da página ao abrir a barra ------------------------------- */
+
+#tabbrowser-tabpanels {
+  transition: filter var(--uc-urlbar-dim-duration) ease-out;
 }
+
+/* Só nos painéis, para não duplicar o filtro */
+#main-window:has(#urlbar:is([open], [breakout-extend])) #tabbrowser-tabpanels {
+  filter:
+    brightness(var(--uc-urlbar-dim-brightness))
+    saturate(var(--uc-urlbar-dim-saturate));
+}
+
 
 /* ==========================================================================
    4. EFEITOS E ANIMAÇÕES
    ========================================================================== */
 
+/* --- Clique -------------------------------------------------------------- */
+
 .urlbar-icon,
 .toolbarbutton-icon,
-.downloadIconShow>.button-box>.button-icon,
+.downloadIconShow > .button-box > .button-icon,
 .menuitem-iconic :is(.menu-iconic-icon, .menu-icon),
 .urlbar-input-container [role="button"] image {
   transition: transform var(--uc-transition-click) !important;
 }
 
-toolbar .toolbarbutton-1>.toolbarbutton-icon {
+toolbar .toolbarbutton-1 > .toolbarbutton-icon {
   transition: padding var(--uc-transition-click) !important;
 }
 
 .urlbar-input-container [role="button"]:active image,
-.downloadIconShow:active>.button-box>.button-icon,
+.urlbar-page-action:active > .urlbar-icon,
+.downloadIconShow:active > .button-box > .button-icon,
 #downloads-button:active #downloads-indicator-icon,
-toolbarbutton#scrollbutton-up:active>.toolbarbutton-icon,
-toolbarbutton:not(.toolbarbutton-1):active>.toolbarbutton-icon,
-toolbar .toolbarbutton-1:not([disabled]):active>.toolbarbutton-badge-stack>.toolbarbutton-icon,
-.menuitem-iconic:active :is(.menu-iconic-icon, .menu-icon),
-.urlbar-page-action:active>.urlbar-icon {
+toolbarbutton#scrollbutton-up:active > .toolbarbutton-icon,
+toolbarbutton:not(.toolbarbutton-1):active > .toolbarbutton-icon,
+toolbar .toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+.menuitem-iconic:active :is(.menu-iconic-icon, .menu-icon) {
   transform: scale(0.85) !important;
+}
+
+toolbarbutton#scrollbutton-down:active > .toolbarbutton-icon {
+  transform: scale(-1.6, 1.6) !important;
+}
+
+toolbar .toolbarbutton-1:not([disabled]):active > .toolbarbutton-icon {
+  padding: calc(var(--toolbarbutton-inner-padding) + 3px) !important;
 }
 
 .tab-close-button:hover {
@@ -327,49 +374,19 @@ toolbar .toolbarbutton-1:not([disabled]):active>.toolbarbutton-badge-stack>.tool
   padding: 4px !important;
 }
 
-toolbarbutton#scrollbutton-down:active>.toolbarbutton-icon {
-  transform: scale(-1.6, 1.6) !important;
-}
+/* --- Brilho no hover ----------------------------------------------------- */
 
-toolbar .toolbarbutton-1:not([disabled]):active>.toolbarbutton-icon {
-  padding: calc(var(--toolbarbutton-inner-padding) + 3px) !important;
-}
-
-/* Brilho nos controles interativos */
 toolbar #downloads-button:hover #downloads-indicator-anchor,
-.findbar-textbox~toolbarbutton:not([disabled]):hover,
-:is(toolbarbutton.scrollbutton-up,
+.findbar-textbox ~ toolbarbutton:not([disabled]):hover,
+:is(
+  toolbarbutton.scrollbutton-up,
   toolbarbutton.scrollbutton-down,
   toolbarbutton#scrollbutton-up,
-  toolbarbutton#scrollbutton-down):not([disabled]):hover {
+  toolbarbutton#scrollbutton-down
+):not([disabled]):hover {
   filter:
-    drop-shadow(0 0 5px var(--uc-glow-primary)) drop-shadow(0 0 1px var(--uc-glow-primary));
-}
-
-/* Linha animada no topo durante a navegação */
-@keyframes uc-statusline {
-  from {
-    background-position-x: left;
-  }
-
-  to {
-    background-position-x: right;
-  }
-}
-
-#statuspanel[type="status"]::after {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  display: block;
-  width: 100vw;
-  height: 2px;
-  background-image: linear-gradient(to left, transparent, #8599d4, transparent);
-  background-repeat: no-repeat;
-  background-size: 20%;
-  content: "";
-  pointer-events: none;
-  animation: uc-statusline 500ms alternate infinite ease-in-out;
+    drop-shadow(0 0 5px var(--uc-glow-primary))
+    drop-shadow(0 0 1px var(--uc-glow-primary));
 }
 
 
@@ -377,25 +394,9 @@ toolbar #downloads-button:hover #downloads-indicator-anchor,
    5. ESTILOS GERAIS
    ========================================================================== */
 
-.browserContainer {
-  transform: translate(0);
-}
-
-#tabbrowser-tabpanels browser[type="content"] {
-  border-top-left-radius: 10px !important;
-}
-
-#tabbrowser-tabpanels,
-#navigator-toolbox {
+#navigator-toolbox,
+#tabbrowser-tabpanels {
   background-color: var(--uc-bg) !important;
-}
-
-#permissions-granted-icon {
-  list-style-image: url(chrome://browser/skin/permissions.svg);
-  margin: auto;
-  height: 14px;
-  width: 15px;
-  color: rgb(173, 173, 214) !important;
 }
 
 /* Remove o contorno da área de conteúdo nas versões recentes */
@@ -406,27 +407,30 @@ toolbar #downloads-button:hover #downloads-indicator-anchor,
   box-shadow: none !important;
 }
 
+#tabbrowser-tabpanels browser[type="content"] {
+  border-top-left-radius: 10px !important;
+}
+
+.browserContainer {
+  transform: translate(0);
+}
+
 /* Botões da toolbar sem borda/fundo próprio */
 .close-icon,
 .urlbar-icon,
 .urlbar-icon-wrapper,
-toolbar .toolbarbutton-1,
-#tabbrowser-tabs toolbarbutton,
-toolbar toolbarbutton>.toolbarbutton-icon,
-toolbar toolbarbutton>.toolbarbutton-badge-stack,
 .titlebar-button,
+toolbar .toolbarbutton-1,
+toolbar toolbarbutton > .toolbarbutton-icon,
+toolbar toolbarbutton > .toolbarbutton-badge-stack,
+#tabbrowser-tabs toolbarbutton,
 #identity-box,
 .identity-box-button,
 #tracking-protection-icon-container,
-.findbar-textbox~toolbarbutton,
+.findbar-textbox ~ toolbarbutton,
 :is(.scrollbutton-up, .scrollbutton-down, #scrollbutton-up, #scrollbutton-down) {
   border-color: transparent !important;
   background-color: transparent !important;
-}
-
-toolbar[brighttext] .unified-extensions-item-action-button {
-  padding: 0 3px !important;
-  list-style-image: var(--webextension-toolbar-image-dark, inherit);
 }
 
 #downloads-button {
@@ -434,12 +438,33 @@ toolbar[brighttext] .unified-extensions-item-action-button {
   fill: var(--uc-glow-primary) !important;
 }
 
-/* Ícone do complemento de tradução — mantenha o caminho relativo existente */
+#permissions-granted-icon {
+  width: 15px;
+  height: 14px;
+  margin: auto;
+  color: rgb(173, 173, 214) !important;
+  list-style-image: url("chrome://browser/skin/permissions.svg");
+}
+
+toolbar[brighttext] .unified-extensions-item-action-button {
+  padding: 0 3px !important;
+  list-style-image: var(--webextension-toolbar-image-dark, inherit);
+}
+
+/* Ícone do complemento de tradução (caminho relativo à pasta chrome) */
 #pageAction-urlbar-_036a55b4-5e72-4d05-a06c-cba2dfcc134a_ {
   list-style-image: url("../icons/translate.svg") !important;
 }
 
-/* Painel de status (link/carregamento) */
+menupopup:not(.in-menulist) menuseparator::before {
+  margin-inline: -12px !important;
+}
+
+
+/* ==========================================================================
+   6. PAINEL DE STATUS (link/carregamento)
+   ========================================================================== */
+
 #statuspanel[type="status"] :is(#statuspanel-inner, #statuspanel-label) {
   width: max-content !important;
   max-width: fit-content !important;
@@ -459,7 +484,9 @@ toolbar[brighttext] .unified-extensions-item-action-button {
   font-size: 10px !important;
 }
 
+/* Spinner ao lado do texto */
 #statuspanel-label::after {
+  content: "" !important;
   box-sizing: border-box !important;
   flex: 0 0 8px !important;
   width: 8px !important;
@@ -467,8 +494,23 @@ toolbar[brighttext] .unified-extensions-item-action-button {
   border: 1.5px solid var(--uc-status-color) !important;
   border-top-color: transparent !important;
   border-radius: 50% !important;
-  content: "" !important;
   animation: uc-status-spin 0.7s linear infinite !important;
+}
+
+/* Linha animada no topo durante a navegação */
+#statuspanel[type="status"]::after {
+  content: "";
+  display: block;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100vw;
+  height: 2px;
+  background-image: linear-gradient(to left, transparent, #8599d4, transparent);
+  background-repeat: no-repeat;
+  background-size: 20%;
+  pointer-events: none;
+  animation: uc-statusline 500ms alternate infinite ease-in-out;
 }
 
 @keyframes uc-status-spin {
@@ -477,33 +519,23 @@ toolbar[brighttext] .unified-extensions-item-action-button {
   }
 }
 
-menupopup:not(.in-menulist) menuseparator::before {
-  margin-inline: -12px !important;
-}
+@keyframes uc-statusline {
+  from {
+    background-position-x: left;
+  }
 
-
-/* ==========================================================================
-   6. DIMMER AO FOCAR A BARRA DE ENDEREÇO
-   ========================================================================== */
-
-#tabbrowser-tabpanels {
-  transition: filter var(--uc-urlbar-dim-duration) ease-out;
-}
-
-/* Aplicado somente aos painéis para evitar duplicar o filtro */
-#main-window:has(#urlbar:is([breakout-extend], [open])) #tabbrowser-tabpanels {
-  filter:
-    brightness(var(--uc-urlbar-dim-brightness)) saturate(var(--uc-urlbar-dim-saturate));
+  to {
+    background-position-x: right;
+  }
 }
 
 
 /* ==========================================================================
    7. ACESSIBILIDADE (manter por último)
-   Reduz movimentos quando o sistema solicita animações reduzidas.
+   Reduz movimentos quando o sistema pede animações reduzidas.
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
