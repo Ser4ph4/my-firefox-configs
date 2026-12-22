@@ -24,6 +24,9 @@
    ========================================================================== */
 
 :root {
+  /* Usada fora deste arquivo: não remover */
+  --general-color: #fa1e4e;
+
   /* Sidebery */
   --uc-sidebar-width: 30px;
   --uc-sidebar-hover-width: 220px;
